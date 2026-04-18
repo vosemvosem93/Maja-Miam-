@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>OnlyFans – Home</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #0f0f0f;
+            line-height: 1.4;
+        }
+
+        .wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #e6e6e6;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: #008ccf;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span:first-child {
+            color: #0f0f0f;
+        }
+
+        .logo-text span:last-child {
+            color: #008ccf;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            color: #0f0f0f;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #008ccf;
+        }
+
+        .btn-outline {
+            border: 1px solid #d1d1d1;
+            padding: 8px 20px;
+            border-radius: 40px;
+            background: transparent;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: #f5f5f5;
+            border-color: #aaa;
+        }
+
+        .btn-primary {
+            background: #008ccf;
+            color: white;
+            border: none;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #0073ae;
+        }
+
+        /* Hero section */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+            padding: 56px 0 48px 0;
+        }
+
+        .hero-left {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .hero-left h1 {
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: #0f0f0f;
+        }
+
+        .hero-left p {
+            font-size: 20px;
+            color: #3a3a3a;
+            margin-bottom: 32px;
+            max-width: 90%;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .btn-large {
+            padding: 14px 32px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary-large {
+            background: #008ccf;
+            color: white;
+            border: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary-large:hover {
+            background: #0073ae;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-large {
+            background: transparent;
+            border: 1px solid #b0b0b0;
+            color: #0f0f0f;
+        }
+
+        .btn-outline-large:hover {
+            background: #f8f8f8;
+            border-color: #888;
+        }
+
+        .promo-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #ffedcc;
+            border-radius: 40px;
+            padding: 8px 18px;
+            gap: 12px;
+            font-weight: 500;
+            color: #b95f00;
+            margin-bottom: 20px;
+        }
+
+        .hero-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .card-preview {
+            background: #fafafa;
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 380px;
+            border: 1px solid #eee;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            background: #e0e0e0;
+            border-radius: 50%;
+            background-image: url('https://placehold.co/400x400/e2e8f0/cccccc?text=User');
+            background-size: cover;
+        }
+
+        .user-name {
+            font-weight: 700;
+        }
+
+        .user-badge {
+            font-size: 13px;
+            color: #008ccf;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 240px;
+            background: #ddd;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            background-image: url('https://placehold.co/600x400/e9ecef/aaaaaa?text=Exclusive+Content');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-stats {
+            display: flex;
+            gap: 16px;
+            font-size: 14px;
+            color: #5f5f5f;
+            margin-bottom: 12px;
+        }
+
+        /* Login / Signup section */
+        .login-section {
+            background: #f8f9fa;
+            border-radius: 32px;
+            padding: 40px;
+            margin: 32px 0 56px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+            border: 1px solid #eef2f6;
+        }
+
+        .login-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            align-items: flex-start;
+        }
+
+        .login-info {
+            flex: 1;
+        }
+
+        .login-info h2 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .login-info p {
+            color: #3f3f3f;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .feature-list li {
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .feature-list i {
+            color: #008ccf;
+            font-size: 18px;
+            width: 24px;
+        }
+
+        .login-form {
+            flex: 1;
+            background: white;
+            padding: 28px;
+            border-radius: 28px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+            border: 1px solid #eaeef2;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #cdd9ed;
+            border-radius: 16px;
+            font-size: 16px;
+            transition: 0.2s;
+            background: #fff;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #008ccf;
+            box-shadow: 0 0 0 3px rgba(0,140,207,0.1);
+        }
+
+        .forgot-link {
+            text-align: right;
+            margin-top: -12px;
+            margin-bottom: 20px;
+        }
+
+        .forgot-link a {
+            font-size: 13px;
+            color: #008ccf;
+            text-decoration: none;
+        }
+
+        .btn-login {
+            background: #008ccf;
+            color: white;
+            width: 100%;
+            padding: 14px;
+            font-weight: 700;
+            font-size: 16px;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-login:hover {
+            background: #0073ae;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 12px;
+            color: #6c757d;
+            font-size: 13px;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .social-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid #d4dce6;
+            border-radius: 40px;
+            background: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .social-btn:hover {
+            background: #f9fafc;
+        }
+
+        /* Promotional banner (Free access) */
+        .offer-banner {
+            background: linear-gradient(105deg, #0b2b3d 0%, #1b4b6e 100%);
+            border-radius: 32px;
+            padding: 28px 36px;
+            margin: 40px 0 48px 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            color: white;
+        }
+
+        .offer-text {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .offer-text i {
+            font-size: 48px;
+            color: #ffcc80;
+        }
+
+        .offer-text h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .offer-text p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .btn-offer {
+            background: #ffb347;
+            color: #1e2a32;
+            border: none;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn-offer i {
+            font-size: 20px;
+        }
+
+        .btn-offer:hover {
+            background: #ffa01e;
+            transform: scale(1.02);
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid #e6e6e6;
+            padding: 40px 0 32px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #4a4a4a;
+        }
+
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 32px;
+        }
+
+        .footer-col {
+            min-width: 140px;
+        }
+
+        .footer-col h4 {
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #0f0f0f;
+        }
+
+        .footer-col a {
+            display: block;
+            text-decoration: none;
+            color: #5a5a5a;
+            margin-bottom: 12px;
+        }
+
+        .footer-col a:hover {
+            color: #008ccf;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #ececec;
+            padding-top: 28px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 780px) {
+            .hero-left h1 {
+                font-size: 38px;
+            }
+            .login-grid {
+                flex-direction: column;
+            }
+            .offer-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .offer-text {
+                justify-content: center;
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .wrapper {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-area">
+            <div class="logo-icon">OF</div>
+            <div class="logo-text">
+                <span>Only</span><span>Fans</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="#">For creators</a>
+            <a href="#">Why OnlyFans</a>
+            <a href="#">Safety</a>
+            <button class="btn-outline" id="signinNavBtn">Log in</button>
+            <button class="btn-primary" id="signupNavBtn">Sign up</button>
+        </div>
+    </div>
+
+    <!-- Hero section -->
+    <div class="hero">
+        <div class="hero-left">
+            <div class="promo-badge">
+                <i class="fas fa-gem"></i>
+                <span>Offer valid until May 10</span>
+            </div>
+            <h1>Create. <br>Earn. <br>Inspire.</h1>
+            <p>The platform where creators get fair rewards and fans get exclusive content.</p>
+            <div class="cta-group">
+                <button class="btn-large btn-primary-large" id="heroStartBtn">Start now</button>
+                <button class="btn-large btn-outline-large" id="heroLearnBtn">Learn more</button>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="card-preview">
+                <div class="card-header">
+                    <div class="avatar"></div>
+                    <div>
+                        <div class="user-name">luna_creativve</div>
+                        <div class="user-badge"><i class="fas fa-check-circle"></i> Verified creator</div>
+                    </div>
+                </div>
+                <div class="card-image"></div>
+                <div class="card-stats">
+                    <span><i class="fas fa-heart"></i> 12.5K</span>
+                    <span><i class="fas fa-comment"></i> 640</span>
+                    <span><i class="fas fa-lock"></i> Exclusive</span>
+                </div>
+                <div><i class="fas fa-star" style="color:#FFB347;"></i> Subscription: $8.99/mo</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Promotional Banner: Free access until May 10 -->
+    <div class="offer-banner">
+        <div class="offer-text">
+            <i class="fas fa-crown"></i>
+            <div>
+                <h3>🎁 Special offer: Free access!</h3>
+                <p>Until May 10, any new user gets 30 days of free subscription 🔥</p>
+            </div>
+        </div>
+        <button class="btn-offer" id="freeAccessBtn">
+            <i class="fab fa-telegram-plane"></i> Get Free access
+        </button>
+    </div>
+
+    <!-- Login / Signup section (official look) -->
+    <div class="login-section" id="loginBlock">
+        <div class="login-grid">
+            <div class="login-info">
+                <h2>Log in to OnlyFans</h2>
+                <p>Join the largest community of creators and fans.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-shield-alt"></i> Secure payments</li>
+                    <li><i class="fas fa-chart-line"></i> Instant payouts</li>
+                    <li><i class="fas fa-users"></i> Millions of active users</li>
+                </ul>
+            </div>
+            <div class="login-form">
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label>Email or username</label>
+                        <input type="text" placeholder="your@email.com" id="loginEmail">
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••" id="loginPassword">
+                    </div>
+                    <div class="forgot-link">
+                        <a href="#">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn-login">Log in</button>
+                </form>
+                <div class="divider">
+                    <span>or</span>
+                </div>
+                <div class="social-buttons">
+                    <button class="social-btn"><i class="fab fa-google"></i> Google</button>
+                    <button class="social-btn"><i class="fab fa-twitter"></i> Twitter</button>
+                    <button class="social-btn"><i class="fab fa-apple"></i> Apple</button>
+                </div>
+                <p style="text-align: center; margin-top: 24px; font-size: 14px;">
+                    Don't have an account? <a href="#" style="color:#008ccf; text-decoration:none;">Sign up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>OnlyFans</h4>
+                <a href="#">About</a>
+                <a href="#">Careers</a>
+                <a href="#">Press</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <div class="footer-col">
+                <h4>Creators</h4>
+                <a href="#">Become a creator</a>
+                <a href="#">Creator hub</a>
+                <a href="#">Safety tips</a>
+                <a href="#">Payouts</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="#">Help center</a>
+                <a href="#">Contact us</a>
+                <a href="#">Privacy</a>
+                <a href="#">Cookies</a>
+            </div>
+            <div class="footer-col">
+                <h4>Follow</h4>
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+                <a href="#"><i class="fab fa-tiktok"></i> TikTok</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 OnlyFans. All rights reserved.
+        </div>
+    </div>
+</div>
+
+<!-- Simple JS for interactivity (demo alerts) -->
+<script>
+    document.getElementById('freeAccessBtn').addEventListener('click', function() {
+        alert('🎉 You clicked "Get Free access"!\n\nYour 30‑day free trial has been activated. Check your email for details.');
+    });
+    document.getElementById('heroStartBtn').addEventListener('click', function() {
+        alert('Welcome! Create your account and start your journey.');
+    });
+    document.getElementById('signupNavBtn').addEventListener('click', function() {
+        alert('Sign-up form would open here.');
+    });
+    document.getElementById('loginForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Demo: login attempt. In a real environment, credentials would be verified.');
+    });
+    // Additional buttons just for consistency
+    document.getElementById('heroLearnBtn')?.addEventListener('click', () => alert('Learn more about OnlyFans features.'));
+    document.getElementById('signinNavBtn')?.addEventListener('click', () => alert('Please enter your credentials above.'));
+</script>
+</body>
+</html>
